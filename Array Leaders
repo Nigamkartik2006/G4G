@@ -1,0 +1,29 @@
+you are given an array arr of positive integers. 
+Your task is to find all the leaders in the array. 
+An element is considered a leader if it is greater than or equal to all elements to its right. 
+The rightmost element is always a leader.
+
+Solution==
+
+ import java.util.*;
+
+class Solution {
+    static ArrayList<Integer> leaders(int arr[]) {
+        
+        int n = arr.length;
+        ArrayList<Integer> ans = new ArrayList<>();
+        
+        int maxi = Integer.MIN_VALUE;
+        
+        for(int i = n-1; i >= 0; i--){
+            if(arr[i] >= maxi){
+                ans.add(arr[i]);
+                maxi = arr[i];
+            }
+        }
+        
+        Collections.reverse(ans);   
+        
+        return ans;
+    }
+}
